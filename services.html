@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services | Salim Bouchakour</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./styles/styles.css">
+  <link rel="stylesheet" href="./styles/animations.css">
+</head>
+<body>
+  <div id="scroll-progress"></div>
+  <div id="three-canvas"></div>
+  <div class="content">
+    <nav>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+          <a href="index.html" class="text-xl font-bold glow-text animate-flicker">Salim.dev</a>
+          <div class="hidden md:flex space-x-8 text-sm font-medium">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="portfolio.html" class="nav-link">Portfolio</a>
+            <a href="services.html" class="nav-link active">Services</a>
+          </div>
+          <div class="hidden md:block">
+            <a href="contact.html" class="btn-neon text-sm">Let's Talk</a>
+          </div>
+          <div class="md:hidden">
+            <input type="checkbox" id="checkbox">
+            <label for="checkbox" class="toggle">
+              <div class="bars" id="bar1"></div>
+              <div class="bars" id="bar2"></div>
+              <div class="bars" id="bar3"></div>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div id="mobile-menu" class="md:hidden hidden px-4 pb-4 space-y-3 text-sm font-medium">
+        <a href="index.html" class="nav-link block">Home</a>
+        <a href="about.html" class="nav-link block">About</a>
+        <a href="services.html" class="nav-link block">Services</a>
+        <a href="portfolio.html" class="nav-link block">Portfolio</a>
+        <a href="contact.html" class="btn-neon block text-center mt-3">Let's Talk</a>
+      </div>
+    </nav>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+      <h2 data-scroll class="section-title text-center"><span class="glow-text">What</span> I Do</h2>
+      <p data-scroll class="section-subtitle text-center">I build complete web products — not just pages. Here's what I can deliver.</p>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+        <div data-scroll class="service-card stagger-1">
+          <div class="icon-box">&#x1F4BB;</div>
+          <h3 class="text-xl font-semibold mb-3">Full-Stack Web Apps</h3>
+          <p class="text-sm text-white/40 leading-relaxed">React + Express or PHP + MySQL — I build the frontend, backend, database, and deploy it live.</p>
+          <div class="mt-6">
+            <a href="contact.html" class="btn-neon text-xs">Get Started</a>
+          </div>
+        </div>
+
+        <div data-scroll class="service-card stagger-2">
+          <div class="icon-box">&#x1F3A8;</div>
+          <h3 class="text-xl font-semibold mb-3">Frontend Development</h3>
+          <p class="text-sm text-white/40 leading-relaxed">Responsive, animated interfaces built with React, Tailwind, and modern CSS.</p>
+          <div class="mt-6">
+            <a href="contact.html" class="btn-neon text-xs">Get Started</a>
+          </div>
+        </div>
+
+        <div data-scroll class="service-card stagger-3">
+          <div class="icon-box">&#x26A1;</div>
+          <h3 class="text-xl font-semibold mb-3">API Integration</h3>
+          <p class="text-sm text-white/40 leading-relaxed">Connect your app to third-party services — payment gateways, maps, messaging, and more.</p>
+          <div class="mt-6">
+            <a href="contact.html" class="btn-neon text-xs">Get Started</a>
+          </div>
+        </div>
+
+        <div data-scroll class="service-card stagger-4">
+          <div class="icon-box">&#x1F527;</div>
+          <h3 class="text-xl font-semibold mb-3">Bug Fixing &amp; Debugging</h3>
+          <p class="text-sm text-white/40 leading-relaxed">Got a broken app? I find and fix issues fast — performance, logic, or deployment problems.</p>
+          <div class="mt-6">
+            <a href="contact.html" class="btn-neon text-xs">Get Started</a>
+          </div>
+        </div>
+
+        <div data-scroll class="service-card stagger-5">
+          <div class="icon-box">&#x1F680;</div>
+          <h3 class="text-xl font-semibold mb-3">Deployment &amp; Hosting</h3>
+          <p class="text-sm text-white/40 leading-relaxed">I'll get your project live on Railway, Vercel, Hostinger, or any platform you need.</p>
+          <div class="mt-6">
+            <a href="contact.html" class="btn-neon text-xs">Get Started</a>
+          </div>
+        </div>
+
+        <div data-scroll class="service-card stagger-6">
+          <div class="icon-box">&#x1F4B0;</div>
+          <h3 class="text-xl font-semibold mb-3">Budget-Friendly Solutions</h3>
+          <p class="text-sm text-white/40 leading-relaxed">Quality development that doesn't break the bank. I work with your budget to deliver results.</p>
+          <div class="mt-6">
+            <a href="contact.html" class="btn-neon text-xs">Get Started</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <button id="back-to-top" aria-label="Back to top">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+    </button>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

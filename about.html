@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About | Salim Bouchakour</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./styles/styles.css">
+  <link rel="stylesheet" href="./styles/animations.css">
+  <style>
+    .dev-avatar { width: 280px; height: 280px; position: relative; }
+    .dev-avatar svg { width: 100%; height: 100%; }
+    .dev-avatar::before {
+      content: ''; position: absolute; inset: -3px; border-radius: 50%;
+      background: linear-gradient(135deg, #0ff, #f0f, #ff0, #0ff); background-size: 400% 400%;
+      animation: borderRotate 4s linear infinite; z-index: -1;
+    }
+    @keyframes borderRotate { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    .cert-card {
+      background: rgba(255,255,255,0.02); backdrop-filter: blur(12px);
+      border: 1px solid rgba(0,255,255,0.06); border-radius: 16px; padding: 20px;
+      display: flex; align-items: center; gap: 16px; transition: all 0.4s;
+    }
+    .cert-card:hover { border-color: rgba(0,255,255,0.2); transform: translateY(-2px); }
+    .cert-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+  <div id="three-canvas"></div>
+  <div class="content">
+    <nav>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+          <a href="index.html" class="text-xl font-bold glow-text animate-flicker">Salim.dev</a>
+          <div class="hidden md:flex space-x-8 text-sm font-medium">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link active">About</a>
+            <a href="portfolio.html" class="nav-link">Portfolio</a>
+            <a href="services.html" class="nav-link">Services</a>
+          </div>
+          <div class="hidden md:block">
+            <a href="contact.html" class="btn-neon text-sm">Let's Talk</a>
+          </div>
+          <div class="md:hidden">
+            <input type="checkbox" id="checkbox">
+            <label for="checkbox" class="toggle">
+              <div class="bars" id="bar1"></div>
+              <div class="bars" id="bar2"></div>
+              <div class="bars" id="bar3"></div>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div id="mobile-menu" class="md:hidden hidden px-4 pb-4 space-y-3 text-sm font-medium">
+        <a href="index.html" class="nav-link block">Home</a>
+        <a href="about.html" class="nav-link block">About</a>
+        <a href="services.html" class="nav-link block">Services</a>
+        <a href="portfolio.html" class="nav-link block">Portfolio</a>
+        <a href="contact.html" class="btn-neon block text-center mt-3">Let's Talk</a>
+      </div>
+    </nav>
+
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+      <h2 data-scroll class="section-title text-center"><span class="glow-text">About</span> Me</h2>
+      <p data-scroll class="section-subtitle text-center">The person behind the code</p>
+
+      <div class="grid lg:grid-cols-5 gap-12 items-center mt-16">
+        <div data-scroll class="lg:col-span-2 flex justify-center">
+          <div class="dev-avatar">
+            <img src="./Images/salim.png" alt="Salim Bouchakour" class="w-full h-full object-cover rounded-full" onerror="this.style.display='none';this.parentElement.innerHTML+='<svg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'><defs><linearGradient id=\'grad1\' x1=\'0%\' y1=\'0%\' x2=\'100%\' y2=\'100%\'><stop offset=\'0%\' style=\'stop-color:#0ff;stop-opacity:0.2\'/><stop offset=\'100%\' style=\'stop-color:#f0f;stop-opacity:0.2\'/></linearGradient></defs><circle cx=\'100\' cy=\'100\' r=\'98\' fill=\'url(#grad1)\' stroke=\'rgba(0,255,255,0.1)\' stroke-width=\'1\'/><circle cx=\'100\' cy=\'75\' r=\'30\' fill=\'rgba(0,255,255,0.15)\' stroke=\'rgba(0,255,255,0.3)\' stroke-width=\'1\'/><path d=\'M55 140 Q55 105 100 105 Q145 105 145 140\' fill=\'rgba(0,255,255,0.1)\' stroke=\'rgba(0,255,255,0.3)\' stroke-width=\'1\'/><rect x=\'75\' y=\'60\' width=\'50\' height=\'6\' rx=\'3\' fill=\'rgba(0,255,255,0.4)\'/><rect x=\'80\' y=\'72\' width=\'40\' height=\'4\' rx=\'2\' fill=\'rgba(0,255,255,0.2)\'/><rect x=\'85\' y=\'80\' width=\'30\' height=\'3\' rx=\'1.5\' fill=\'rgba(0,255,255,0.15)\'/><text x=\'100\' y=\'170\' text-anchor=\'middle\' fill=\'rgba(0,255,255,0.4)\' font-size=\'10\' font-family=\'monospace\'>&lt;/&gt;</text></svg>'">
+          </div>
+        </div>
+
+        <div data-scroll class="lg:col-span-3 space-y-5">
+          <p class="text-lg text-white/70 leading-relaxed">
+            I'm <strong class="text-white">Salim</strong>, a full-stack developer from Tizi Ouzou, Algeria. I build web applications end-to-end — from the database to the UI — and I care about making things that actually work well.
+          </p>
+          <p class="text-lg text-white/70 leading-relaxed">
+            My strongest work is in <strong class="text-white">React + Express</strong> and <strong class="text-white">PHP + MySQL</strong> stacks. I've built travel booking platforms with payment integration, admin dashboards, and real-time features. I also hold freeCodeCamp certifications in responsive web design and JavaScript algorithms.
+          </p>
+          <p class="text-lg text-white/70 leading-relaxed">
+            When I'm not coding, I'm learning new technologies and figuring out how to ship faster. I believe in building things that solve real problems.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-16">
+        <div data-scroll class="skill-card stagger-1">
+          <div class="icon-wrap" style="background:rgba(0,255,255,0.05);border-color:rgba(0,255,255,0.15);color:#0ff">&#x1F310;</div>
+          <h3 class="text-lg font-semibold mb-1">Frontend</h3>
+          <p class="text-sm text-white/40">React, HTML5, CSS3, Tailwind, JavaScript</p>
+        </div>
+        <div data-scroll class="skill-card stagger-2">
+          <div class="icon-wrap" style="background:rgba(255,0,255,0.05);border-color:rgba(255,0,255,0.15);color:#f0f">&#x1F4BB;</div>
+          <h3 class="text-lg font-semibold mb-1">Backend</h3>
+          <p class="text-sm text-white/40">Node.js, Express, PHP, Python, MongoDB, MySQL</p>
+        </div>
+        <div data-scroll class="skill-card stagger-3">
+          <div class="icon-wrap" style="background:rgba(255,255,0,0.05);border-color:rgba(255,255,0,0.15);color:#ff0">&#x1F3A8;</div>
+          <h3 class="text-lg font-semibold mb-1">Design</h3>
+          <p class="text-sm text-white/40">UI/UX, Responsive Design, Canva</p>
+        </div>
+        <div data-scroll class="skill-card stagger-4">
+          <div class="icon-wrap" style="background:rgba(0,136,255,0.05);border-color:rgba(0,136,255,0.15);color:#08f">&#x1F527;</div>
+          <h3 class="text-lg font-semibold mb-1">Tools</h3>
+          <p class="text-sm text-white/40">Git, GitHub, VS Code, Vite, Firebase, Railway</p>
+        </div>
+      </div>
+
+      <div class="mt-16 max-w-2xl mx-auto">
+        <h3 data-scroll class="text-xl font-semibold text-center mb-8"><span class="glow-text">Skills</span> Overview</h3>
+        <div class="space-y-5">
+          <div data-scroll>
+            <div class="flex justify-between text-sm mb-2"><span>HTML / CSS</span><span class="text-white/40">95%</span></div>
+            <div class="skill-bar-wrap"><div class="skill-bar" style="--skill-level:95%;background:linear-gradient(90deg,#0ff,#0088ff)"></div></div>
+          </div>
+          <div data-scroll>
+            <div class="flex justify-between text-sm mb-2"><span>JavaScript</span><span class="text-white/40">85%</span></div>
+            <div class="skill-bar-wrap"><div class="skill-bar" style="--skill-level:85%;background:linear-gradient(90deg,#ff0,#ff8800)"></div></div>
+          </div>
+          <div data-scroll>
+            <div class="flex justify-between text-sm mb-2"><span>React</span><span class="text-white/40">80%</span></div>
+            <div class="skill-bar-wrap"><div class="skill-bar" style="--skill-level:80%;background:linear-gradient(90deg,#0ff,#f0f)"></div></div>
+          </div>
+          <div data-scroll>
+            <div class="flex justify-between text-sm mb-2"><span>Node.js / Express</span><span class="text-white/40">75%</span></div>
+            <div class="skill-bar-wrap"><div class="skill-bar" style="--skill-level:75%;background:linear-gradient(90deg,#0f0,#0ff)"></div></div>
+          </div>
+          <div data-scroll>
+            <div class="flex justify-between text-sm mb-2"><span>PHP / MySQL</span><span class="text-white/40">70%</span></div>
+            <div class="skill-bar-wrap"><div class="skill-bar" style="--skill-level:70%;background:linear-gradient(90deg,#f0f,#ff0)"></div></div>
+          </div>
+          <div data-scroll>
+            <div class="flex justify-between text-sm mb-2"><span>Tailwind CSS</span><span class="text-white/40">90%</span></div>
+            <div class="skill-bar-wrap"><div class="skill-bar" style="--skill-level:90%;background:linear-gradient(90deg,#0ff,#00ff88)"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-16">
+        <h3 data-scroll class="text-xl font-semibold text-center mb-8"><span class="glow-text">Certifications</span></h3>
+        <div class="grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
+          <div data-scroll class="cert-card stagger-1">
+            <div class="cert-icon" style="background:rgba(0,255,255,0.05);border:1px solid rgba(0,255,255,0.1);color:#0ff">&#x1F3C6;</div>
+            <div>
+              <h4 class="text-sm font-semibold">Responsive Web Design</h4>
+              <p class="text-xs text-white/40">freeCodeCamp &middot; 300 hours</p>
+              <a href="https://freecodecamp.org/certification/bouchakoursalim/responsive-web-design" target="_blank" class="text-xs mt-1 inline-block" style="color:#0ff">Verify Certificate &rarr;</a>
+            </div>
+          </div>
+          <div data-scroll class="cert-card stagger-2">
+            <div class="cert-icon" style="background:rgba(255,255,0,0.05);border:1px solid rgba(255,255,0,0.1);color:#ff0">&#x1F3C6;</div>
+            <div>
+              <h4 class="text-sm font-semibold">Legacy JavaScript Algorithms &amp; Data Structures</h4>
+              <p class="text-xs text-white/40">freeCodeCamp &middot; 300 hours</p>
+              <a href="https://freecodecamp.org/certification/bouchakoursalim/javascript-algorithms-and-data-structures" target="_blank" class="text-xs mt-1 inline-block" style="color:#ff0">Verify Certificate &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <button id="back-to-top" aria-label="Back to top">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+    </button>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

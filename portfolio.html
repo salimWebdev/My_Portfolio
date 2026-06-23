@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio | Salim Bouchakour</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./styles/styles.css">
+  <link rel="stylesheet" href="./styles/animations.css">
+  <style>
+    .portfolio-bg {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: hidden;
+    }
+    .portfolio-bg video {
+      position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; width: auto; height: auto;
+      transform: translate(-50%, -50%) scale(1.1); object-fit: cover; opacity: 0.12; filter: hue-rotate(180deg) saturate(1.5);
+    }
+    .portfolio-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(0,255,255,0.06) 0%, transparent 60%),
+                  linear-gradient(180deg, rgba(10,10,15,0.3) 0%, rgba(10,10,15,0.95) 60%, #0a0a0f 100%);
+    }
+    .electric-line {
+      position: absolute; height: 2px; background: linear-gradient(90deg, transparent, #0ff, #f0f, transparent);
+      animation: electricSlide 3s ease-in-out infinite; opacity: 0.3; filter: blur(0.5px);
+    }
+    .electric-line:nth-child(1) { top: 15%; width: 200px; animation-delay: 0s; }
+    .electric-line:nth-child(2) { top: 45%; width: 150px; animation-delay: 1.2s; }
+    .electric-line:nth-child(3) { top: 75%; width: 180px; animation-delay: 2.4s; }
+    @keyframes electricSlide {
+      0% { left: -200px; opacity: 0; }
+      20% { opacity: 0.5; }
+      80% { opacity: 0.5; }
+      100% { left: calc(100% + 200px); opacity: 0; }
+    }
+    .spark {
+      position: absolute; width: 4px; height: 4px; border-radius: 50%;
+      background: #0ff; box-shadow: 0 0 6px #0ff, 0 0 12px #0ff;
+      animation: sparkle 2s ease-in-out infinite;
+    }
+    @keyframes sparkle {
+      0%, 100% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+    .featured-card {
+      position: relative; overflow: hidden; border-radius: 20px;
+      border: 1px solid rgba(0,255,255,0.1); transition: all 0.6s cubic-bezier(0.23,1,0.32,1);
+    }
+    .featured-card::before {
+      content: ''; position: absolute; inset: -2px; border-radius: 22px; padding: 2px;
+      background: linear-gradient(135deg, #0ff, #f0f, #ff0, #0ff); background-size: 400% 400%;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      animation: borderRotate 4s linear infinite; opacity: 0; transition: opacity 0.4s;
+    }
+    .featured-card:hover::before { opacity: 1; }
+    .featured-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 0 40px rgba(0,255,255,0.15), 0 0 80px rgba(255,0,255,0.05);
+    }
+    @keyframes borderRotate {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .project-card {
+      position: relative; overflow: hidden; border-radius: 16px;
+      background: rgba(255,255,255,0.02); backdrop-filter: blur(12px);
+      border: 1px solid rgba(0,255,255,0.06); transition: all 0.5s cubic-bezier(0.23,1,0.32,1);
+    }
+    .project-card::after {
+      content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0,255,255,0.03), transparent);
+      transition: left 0.6s; pointer-events: none;
+    }
+    .project-card:hover::after { left: 100%; }
+    .project-card:hover {
+      transform: translateY(-8px); border-color: rgba(0,255,255,0.2);
+      box-shadow: 0 16px 48px rgba(0,255,255,0.06);
+    }
+    .project-card img { transition: all 0.6s; }
+    .project-card:hover img { transform: scale(1.06); filter: brightness(1.15); }
+    .electric-title { position: relative; display: inline-block; }
+    .electric-title::after {
+      content: ''; position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%);
+      width: 60px; height: 3px; background: linear-gradient(90deg, #0ff, #f0f);
+      border-radius: 2px; animation: electricPulse 2s ease-in-out infinite;
+    }
+    @keyframes electricPulse {
+      0%, 100% { width: 60px; opacity: 0.5; box-shadow: 0 0 10px #0ff; }
+      50% { width: 120px; opacity: 1; box-shadow: 0 0 20px #0ff, 0 0 40px #f0f; }
+    }
+    .tag { transition: all 0.3s; }
+    .tag:hover { border-color: #0ff; box-shadow: 0 0 12px rgba(0,255,255,0.15); }
+    .rank-badge {
+      position: absolute; top: 12px; right: 12px; z-index: 10;
+      padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 700;
+      background: rgba(0,0,0,0.6); backdrop-filter: blur(8px);
+      border: 1px solid rgba(0,255,255,0.3); color: #0ff;
+      text-shadow: 0 0 8px rgba(0,255,255,0.5);
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+  <div id="three-canvas"></div>
+  <div class="content">
+    <div class="portfolio-bg">
+      <video autoplay muted loop playsinline>
+        <source src="https://cdn.pixabay.com/video/2020/07/30/45782-444958498_large.mp4" type="video/mp4">
+      </video>
+      <div class="electric-line"></div>
+      <div class="electric-line"></div>
+      <div class="electric-line"></div>
+      <div class="spark" style="top:20%;left:10%;animation-delay:0.3s"></div>
+      <div class="spark" style="top:35%;left:80%;animation-delay:0.8s"></div>
+      <div class="spark" style="top:60%;left:30%;animation-delay:1.5s"></div>
+      <div class="spark" style="top:80%;left:70%;animation-delay:0.1s"></div>
+      <div class="spark" style="top:50%;left:50%;animation-delay:1.8s"></div>
+      <div class="spark" style="top:10%;left:90%;animation-delay:1.2s"></div>
+    </div>
+
+    <nav>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16 items-center">
+          <a href="index.html" class="text-xl font-bold glow-text animate-flicker">Salim.dev</a>
+          <div class="hidden md:flex space-x-8 text-sm font-medium">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="about.html" class="nav-link">About</a>
+            <a href="portfolio.html" class="nav-link active">Portfolio</a>
+            <a href="services.html" class="nav-link">Services</a>
+          </div>
+          <div class="hidden md:block">
+            <a href="contact.html" class="btn-neon text-sm">Let's Talk</a>
+          </div>
+          <div class="md:hidden">
+            <input type="checkbox" id="checkbox">
+            <label for="checkbox" class="toggle">
+              <div class="bars" id="bar1"></div>
+              <div class="bars" id="bar2"></div>
+              <div class="bars" id="bar3"></div>
+            </label>
+          </div>
+        </div>
+      </div>
+      <div id="mobile-menu" class="md:hidden hidden px-4 pb-4 space-y-3 text-sm font-medium">
+        <a href="index.html" class="nav-link block">Home</a>
+        <a href="about.html" class="nav-link block">About</a>
+        <a href="services.html" class="nav-link block">Services</a>
+        <a href="portfolio.html" class="nav-link block">Portfolio</a>
+        <a href="contact.html" class="btn-neon block text-center mt-3">Let's Talk</a>
+      </div>
+    </nav>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 py-20">
+      <h2 data-scroll class="section-title text-center electric-title"><span class="glow-text">My</span> Projects</h2>
+      <p data-scroll class="section-subtitle text-center mt-8">Real products I've built — from full-stack platforms to creative experiments</p>
+
+      <!-- Featured: Cosmic Birthday -->
+      <div data-scroll class="featured-card max-w-4xl mx-auto mt-12 mb-10">
+        <div class="rank-badge" style="border-color:rgba(255,255,0,0.3);color:#ff0">#1 CREATIVE</div>
+        <div class="grid md:grid-cols-2">
+          <img src="https://meaningness.com/images/meaningness/1599px-Andromeda_Galaxy_560mm_FL.jpg" alt="Cosmic Birthday" class="w-full h-64 md:h-80 object-cover">
+          <div class="p-6 md:p-8 flex flex-col justify-center">
+            <h3 class="text-2xl font-bold mb-3" style="color:#ff0;text-shadow:0 0 10px #ff0">Cosmic Birthday</h3>
+            <p class="text-sm text-white/50 mb-5 leading-relaxed">A cosmic-themed birthday celebration page with animated starfield background and galaxy visuals. Pure HTML &amp; CSS — no JavaScript needed.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="tag" style="border-color:rgba(255,255,0,0.15)">HTML</span>
+              <span class="tag" style="border-color:rgba(255,255,0,0.15)">CSS</span>
+            </div>
+            <a href="https://salimwebdev.github.io/cosmic-birthday/" target="_blank" class="btn-neon text-sm w-fit" style="border-color:rgba(255,255,0,0.3);color:#ff0">Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured: Melyna Voyage -->
+      <div data-scroll class="featured-card max-w-4xl mx-auto mb-12">
+        <div class="rank-badge" style="border-color:rgba(255,0,255,0.3);color:#f0f">#2 FULL-STACK</div>
+        <div class="grid md:grid-cols-2">
+          <img src="./Images/melyna-home.jpg" alt="Melyna Voyage" class="w-full h-64 md:h-80 object-cover" onerror="this.src='https://img.magnific.com/free-photo/airplane_74190-464.jpg?semt=ais_hybrid&w=740&q=80'">
+          <div class="p-6 md:p-8 flex flex-col justify-center">
+            <h3 class="text-2xl font-bold mb-3" style="color:#f0f;text-shadow:0 0 10px #f0f">Melyna Voyage</h3>
+            <p class="text-sm text-white/50 mb-5 leading-relaxed">Travel agency platform with destination listings, reservation system, contact forms, and admin dashboard. Built for a real client in Draria, Algeria.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="tag" style="border-color:rgba(255,0,255,0.15)">PHP</span>
+              <span class="tag" style="border-color:rgba(255,0,255,0.15)">MySQL</span>
+              <span class="tag" style="border-color:rgba(255,0,255,0.15)">JavaScript</span>
+            </div>
+            <a href="http://www.melyna-voyage.infinityfree.io/" target="_blank" class="btn-neon text-sm w-fit" style="border-color:rgba(255,0,255,0.3);color:#f0f">Live Demo</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Other projects grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+        <div data-scroll class="project-card stagger-1">
+          <div class="rank-badge">#3</div>
+          <img src="./Images/ramses-home.jpg" alt="Ramses Travel" class="w-full h-52 object-cover" onerror="this.src='https://www.aljazeera.net/wp-content/uploads/2020/06/%D9%85%D8%AD%D8%A7%D9%83%D8%A7%D8%A9-%D8%A7%D9%84%D8%BA%D8%B1%D9%88%D8%A8-2.jpg?resize=770%2C513&quality=80'">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold mb-2">Ramses Travel</h3>
+            <p class="text-sm text-white/40 mb-4 line-clamp-2">Full-stack travel agency with destinations, blog, WhatsApp integration, and Google Maps.</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="tag">React</span>
+              <span class="tag">Express</span>
+              <span class="tag">Node.js</span>
+            </div>
+            <a href="https://ramses-travel-production-bdd5.up.railway.app" target="_blank" class="btn-neon text-xs">View Project</a>
+          </div>
+        </div>
+
+        <div data-scroll class="project-card stagger-2">
+          <div class="rank-badge">#4</div>
+          <img src="./Images/image-search-engine.jpg" alt="Image Search Engine" class="w-full h-52 object-cover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold mb-2">Image Search Engine</h3>
+            <p class="text-sm text-white/40 mb-4 line-clamp-2">Search millions of images via API with instant results and a clean gallery layout.</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+            </div>
+            <a href="https://salimwebdev.github.io/Image-Search-Engine/" target="_blank" class="btn-neon text-xs">View Project</a>
+          </div>
+        </div>
+
+        <div data-scroll class="project-card stagger-3">
+          <div class="rank-badge">#5</div>
+          <img src="./Images/hosting.jpg" alt="Hosting Website" class="w-full h-52 object-cover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold mb-2">Hosting Website</h3>
+            <p class="text-sm text-white/40 mb-4 line-clamp-2">Responsive hosting service landing page with pricing tables and feature sections.</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+            </div>
+            <a href="https://salimwebdev.github.io/Hosting-Project/" target="_blank" class="btn-neon text-xs">View Project</a>
+          </div>
+        </div>
+
+        <div data-scroll class="project-card stagger-4">
+          <div class="rank-badge">#6</div>
+          <img src="./Images/promodoro.jpg" alt="Pomodoro Timer" class="w-full h-52 object-cover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold mb-2">Pomodoro Timer</h3>
+            <p class="text-sm text-white/40 mb-4 line-clamp-2">Productivity timer with customizable work/break intervals and session tracking.</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+            </div>
+            <a href="https://salimwebdev.github.io/Promodoro-Timer/" target="_blank" class="btn-neon text-xs">View Project</a>
+          </div>
+        </div>
+
+        <div data-scroll class="project-card stagger-5">
+          <div class="rank-badge">#7</div>
+          <img src="./Images/avg.jpg" alt="School Average Calculator" class="w-full h-52 object-cover">
+          <div class="p-5">
+            <h3 class="text-lg font-semibold mb-2">School Average Calculator</h3>
+            <p class="text-sm text-white/40 mb-4 line-clamp-2">Calculate your school average using the Algerian grading system.</p>
+            <div class="flex flex-wrap gap-2 mb-4">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+            </div>
+            <a href="https://salimwebdev.github.io/Your-Mark/" target="_blank" class="btn-neon text-xs">View Project</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Certifications -->
+      <div class="mt-20">
+        <h3 data-scroll class="text-2xl font-semibold text-center mb-2"><span class="glow-text">Certifications</span></h3>
+        <p data-scroll class="text-sm text-white/40 text-center mb-10">600+ hours of hands-on training</p>
+        <div class="grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+          <a data-scroll href="https://freecodecamp.org/certification/bouchakoursalim/responsive-web-design" target="_blank" class="glass p-6 flex items-center gap-5 group hover:border-cyan-500/30 transition-all">
+            <div class="w-14 h-14 rounded-xl flex items-center justify-center text-2xl shrink-0" style="background:rgba(0,255,255,0.06);border:1px solid rgba(0,255,255,0.15)">&#x1F3C6;</div>
+            <div class="flex-1 min-w-0">
+              <h4 class="text-sm font-semibold mb-0.5 group-hover:text-cyan-300 transition-colors">Responsive Web Design</h4>
+              <p class="text-xs text-white/30">freeCodeCamp &middot; 300 hours</p>
+            </div>
+            <svg class="w-4 h-4 text-white/20 group-hover:text-cyan-400 transition-colors shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+          <a data-scroll href="https://freecodecamp.org/certification/bouchakoursalim/javascript-algorithms-and-data-structures" target="_blank" class="glass p-6 flex items-center gap-5 group hover:border-yellow-500/30 transition-all">
+            <div class="w-14 h-14 rounded-xl flex items-center justify-center text-2xl shrink-0" style="background:rgba(255,255,0,0.06);border:1px solid rgba(255,255,0,0.15)">&#x1F3C6;</div>
+            <div class="flex-1 min-w-0">
+              <h4 class="text-sm font-semibold mb-0.5 group-hover:text-yellow-300 transition-colors">JavaScript Algorithms &amp; Data Structures</h4>
+              <p class="text-xs text-white/30">freeCodeCamp &middot; 300 hours</p>
+            </div>
+            <svg class="w-4 h-4 text-white/20 group-hover:text-yellow-400 transition-colors shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+    <button id="back-to-top" aria-label="Back to top">
+      <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/></svg>
+    </button>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
